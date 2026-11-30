@@ -1,0 +1,8 @@
+/* Only the three selector artwork canvases; approved layout belongs to selector.css. */
+.software-object{position:absolute;inset:0;pointer-events:none;isolation:isolate}
+.software-object canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.software-label{position:absolute;left:0;top:0;z-index:2;color:#cce7fa;font:500 12px/1.25 Arial,sans-serif;letter-spacing:.025em;white-space:nowrap;transform:translate(-50%,-50%);text-shadow:0 1px 8px #14233f;opacity:.8;pointer-events:none}
+.region-accelerate .software-label{color:#244667;text-shadow:0 1px 6px #bdc6d3}
+@media(max-width:760px){.software-label{display:none}}
+
+.region-isolate .software-object canvas,.region-connect .software-object canvas{filter:drop-shadow(0 0 3px rgba(65,156,255,.32))}
