@@ -6,3 +6,8 @@
 @media(max-width:760px){.software-label{display:none}}
 
 .region-isolate .software-object canvas,.region-connect .software-object canvas{filter:drop-shadow(0 0 3px rgba(65,156,255,.32))}
+
+/* Never flash a complete static light field while hardware textures load. */
+.business-view .selector-object:not([data-object-error])>.selector-object-fallback{visibility:hidden}
+.software-host[data-object-error]>.selector-object-fallback{visibility:visible;opacity:1}
+.software-label{opacity:0}
