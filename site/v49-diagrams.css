@@ -1,0 +1,25 @@
+.v49-diagram-scene{position:relative;display:block;width:100%;isolation:isolate;background:#000;overflow:hidden;min-width:0}
+.v49-diagram-scene>svg{display:block;width:100%;height:auto;overflow:visible;font-family:'ARAD Sans',Arial,sans-serif;text-rendering:geometricPrecision}
+.v49-diagram-scene text{fill:#d7e1e9;stroke:none;letter-spacing:-.015em;font-weight:400}
+.v49-diagram-scene .v49d-label{font-size:22px}
+.v49-diagram-scene .v49d-heading{font-size:21px;fill:#9eb0c0}
+.v49-diagram-scene .v49d-small{font-size:18px;fill:#8199af;letter-spacing:0}
+.v49-diagram-scene .v49d-tiny{font-size:17px;fill:#8fa5ba;letter-spacing:0}
+.v49d-icon{fill:none;stroke:#9eb6cd;stroke-width:1.5}
+.v49d-guide,.v49d-control{fill:none;stroke:#6587a5;stroke-width:1;stroke-opacity:.5}
+.v49d-control{stroke-dasharray:3 5;stroke-opacity:.65}
+.v49d-light path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.v49d-bloom{opacity:0;animation:v49d-halo 1.5s var(--d,.6s) cubic-bezier(.4,0,.2,1) forwards}
+.v49d-fiber{stroke-width:.6;stroke-dasharray:1;stroke-dashoffset:1;animation:v49d-draw 1.5s var(--d,.6s) cubic-bezier(.4,0,.2,1) forwards}
+.v49d-core{stroke-width:1.1;stroke-opacity:.65;stroke-dasharray:1;stroke-dashoffset:1;animation:v49d-draw 1.7s var(--d,.6s) cubic-bezier(.4,0,.2,1) forwards}
+.v49d-packet{stroke:#f7fbff!important;stroke-width:1.5;stroke-dasharray:.035 .965;stroke-dashoffset:1;opacity:0;animation:v49d-packet 4.8s var(--p,2s) linear infinite}
+.v49d-reveal{animation:v49d-appear .75s var(--d,0s) cubic-bezier(.4,0,.2,1) both;transform-box:fill-box;transform-origin:center}
+.v49d-hardware{mix-blend-mode:screen;animation:v49d-hardware .95s cubic-bezier(.22,.7,.25,1) both}
+.motion-paused .v49-diagram-scene *{animation-play-state:paused!important}
+@keyframes v49d-draw{to{stroke-dashoffset:0}}
+@keyframes v49d-halo{to{opacity:.14}}
+@keyframes v49d-packet{0%{stroke-dashoffset:1;opacity:0}8%{opacity:.82}75%{opacity:.82}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes v49d-appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes v49d-hardware{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.v49-diagram-scene .v49d-label{font-size:25px}.v49-diagram-scene .v49d-heading{font-size:24px}.v49-diagram-scene .v49d-small{font-size:20px}.v49-diagram-scene .v49d-tiny{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.v49-diagram-scene *{animation:none!important}.v49-diagram-scene .v49d-fiber,.v49-diagram-scene .v49d-core{stroke-dashoffset:0}.v49-diagram-scene .v49d-bloom{opacity:.14}.v49-diagram-scene .v49d-packet{display:none}}

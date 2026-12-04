@@ -1,0 +1,88 @@
+/* Ordinary document flow. Content never waits for JavaScript or an intersection reveal. */
+#business-chapters{background:#000;color:#f0f4f8;--chapter-line:#263747;--chapter-muted:#9cabbc;--chapter-gutter:clamp(24px,7vw,126px);border-top:1px solid #293847}
+#business-chapters [hidden]{display:none!important}
+.business-chapter-set{max-width:2000px;margin:0 auto}
+.chapter-directory{padding:40px var(--chapter-gutter) 36px;display:flex;align-items:center;justify-content:space-between;gap:28px;border-bottom:1px solid var(--chapter-line)}
+.chapter-directory>div>span{font-size:22px;color:#f0f4f8;letter-spacing:-.03em}
+.chapter-directory p{font-size:12px;line-height:1.7;color:#8298ad;margin:10px 0 0}
+.chapter-directory nav{display:flex;gap:24px;flex-wrap:wrap;font-size:13px;color:#a9b7c6}
+.chapter-directory a{padding:10px 0;position:relative}
+.chapter-directory a::after{content:'';position:absolute;bottom:2px;left:0;right:0;height:1px;background:#d2e0ed;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.chapter-directory a:hover::after{transform:scaleX(1)}
+.story-chapter{padding:94px var(--chapter-gutter);scroll-margin-top:17px}
+.chapter-heading h2,.chapter-contact h2{font-size:clamp(30px,3.15vw,52px);font-weight:400;line-height:1.35;letter-spacing:-.045em;word-break:keep-all;margin:0}
+.chapter-heading-wide{display:grid;grid-template-columns:1.1fr 1fr;gap:7vw;align-items:end}
+.chapter-kicker{display:flex;align-items:center;gap:16px;font-size:12px;letter-spacing:.01em;color:#b2c9dd;margin:0 0 27px}
+.chapter-kicker>span{color:#8da3b9}
+.chapter-lead{max-width:530px;margin:25px 0 0;font-size:17px;color:var(--chapter-muted);line-height:1.9;word-break:keep-all}
+.chapter-heading-wide>.chapter-lead{margin:0 0 4px}
+.chapter-context{display:grid;grid-template-columns:1fr 1fr;gap:7vw}
+.chapter-context-content{padding-top:3px}
+.chapter-definition{font-size:19px;line-height:1.85;color:#d1deeb;margin:0 0 40px;word-break:keep-all}
+.chapter-problems article{border-top:1px solid var(--chapter-line);padding:22px 0}
+.chapter-problems h3{margin:0 0 10px;font-size:20px;font-weight:400;letter-spacing:-.025em}
+.chapter-problems p{margin:0;color:#91a4b7;font-size:15px;line-height:1.9;word-break:keep-all}
+.chapter-operation{background:#050a11;border-block:1px solid #192735}
+.chapter-flow-surface{position:relative;margin:44px 0 46px;padding:24px 0 15px;border-block:1px solid #263b50;background:radial-gradient(ellipse at 50% 48%,#14233373 0,transparent 65%)}
+.chapter-flow{width:100%;height:auto;font-family:Board,Arial,sans-serif}
+.chapter-flow-mobile{display:none}
+.chapter-flow .flow-label{font-size:20px;fill:#e6f0f8;letter-spacing:-.015em}
+.chapter-flow .flow-sub{font-size:13px;fill:#9cb0c3}
+.chapter-flow .flow-tag{font-size:11px;letter-spacing:.09em;fill:#7892a9}
+.chapter-flow-surface figcaption{font-size:11px;color:#68829a;text-align:center;padding-top:14px}
+.chapter-flow-packet{stroke-dasharray:12 150;animation:chapter-packet 5.5s linear infinite;opacity:.75}
+@keyframes chapter-packet{to{stroke-dashoffset:-324}}
+.chapter-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.chapter-steps li{display:grid;grid-template-columns:26px 1fr;gap:18px}
+.chapter-step-order{font-size:11px;line-height:2.8;color:#728ba3}
+.chapter-step-name{font-size:30px;line-height:1.2;letter-spacing:-.03em;margin:0 0 22px;color:#d7e7f5}
+.chapter-steps h3{font-size:20px;font-weight:400;letter-spacing:-.025em;margin:0 0 12px}
+.chapter-steps li>div>p:last-child{font-size:15px;line-height:1.85;color:#90a3b7;margin:0;word-break:keep-all}
+.chapter-architecture{display:grid;grid-template-columns:.9fr 1.2fr;gap:8vw;border-bottom:1px solid #1e2d3b}
+.chapter-layer-list{padding-top:3px}
+.chapter-layer-list article{display:grid;grid-template-columns:1fr 1.55fr;gap:26px;border-top:1px solid #2c4052;padding:26px 0 28px}
+.chapter-layer-list article:last-child{border-bottom:1px solid #2c4052}
+.chapter-layer-marker{color:#bacddd;font-size:14px;line-height:1.6;display:flex;align-items:baseline;gap:13px}
+.chapter-layer-marker i{display:inline-block;width:5px;height:5px;flex:none;border-radius:50%;background:#d5e8f7;box-shadow:0 0 12px #accbe650}
+.chapter-layer-list h3{font-size:20px;font-weight:400;line-height:1.5;letter-spacing:-.025em;margin:0 0 11px}
+.chapter-layer-list p{font-size:14px;line-height:1.85;color:#8fa4b8;word-break:keep-all;margin:0}
+.chapter-applications{background:#07101a}
+.chapter-application-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:51px;border-block:1px solid #314253}
+.chapter-application-list article{padding:36px 32px 33px 0;display:flex;flex-direction:column}
+.chapter-application-list article+article{border-left:1px solid #314253;padding-left:32px}
+.chapter-app-label{font-size:12px;color:#8ca6bf;line-height:1.5;margin-bottom:28px}
+.chapter-application-list h3{font-size:24px;font-weight:400;line-height:1.5;letter-spacing:-.035em;margin:0 0 18px;word-break:keep-all}
+.chapter-application-list p{font-size:15px;color:#93a9be;line-height:1.9;word-break:keep-all;margin:0 0 29px}
+.chapter-application-list a{margin-top:auto;display:flex;width:max-content;max-width:100%;align-items:center;gap:20px;color:#ceddeb;font-size:12px;min-height:36px}
+.chapter-application-list svg,.chapter-contact svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.25;flex:none;transition:transform .3s ease}
+.chapter-application-list a:hover svg,.chapter-contact a:hover svg{transform:translateX(4px)}
+.chapter-questions{display:grid;grid-template-columns:.85fr 1.25fr;gap:8vw;border-bottom:1px solid #223140}
+.chapter-faq details{border-top:1px solid #2a3c4d}
+.chapter-faq details:last-child{border-bottom:1px solid #2a3c4d}
+.chapter-faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:25px;padding:22px 0;font-size:18px;line-height:1.6;word-break:keep-all;color:#dbe6ef}
+.chapter-faq summary::-webkit-details-marker{display:none}
+.chapter-faq summary span{font-size:26px;color:#9eb9d0;flex:none;transition:transform .25s ease}
+.chapter-faq details[open] summary span{transform:rotate(45deg)}
+.chapter-faq details>p{font-size:15px;color:#94a9bd;line-height:1.9;margin:0;padding:0 36px 26px 0;word-break:keep-all}
+.chapter-contact{display:grid;grid-template-columns:1.1fr 1fr;gap:7vw;padding-bottom:55px;align-items:end}
+.chapter-contact>div:last-child>p{margin:0 0 28px;color:#9bafc3;line-height:1.9;font-size:17px;word-break:keep-all;max-width:510px}
+.chapter-contact-link{display:flex;width:max-content;align-items:center;justify-content:space-between;gap:45px;max-width:100%;background:#dbe6ef;color:#07121c;padding:17px 24px;font-size:14px;min-height:54px}
+.chapter-standalone{display:flex;align-items:center;gap:20px;width:max-content;margin-top:22px;color:#849db4;font-size:12px;min-height:32px}
+.chapter-source-note{font-size:11px;line-height:1.8;color:#6d8499;margin:0;padding:0 var(--chapter-gutter) 42px}
+.business-chapter-set a:focus-visible,.business-chapter-set summary:focus-visible{outline:2px solid #bcd2e5;outline-offset:7px}
+@media(min-width:1800px){.story-chapter{padding-block:108px}.chapter-lead{font-size:19px}.chapter-problems p,.chapter-steps li>div>p:last-child,.chapter-layer-list p,.chapter-application-list p,.chapter-faq details>p{font-size:17px}.chapter-layer-marker{font-size:16px}}
+@media(max-width:1050px){.chapter-directory{display:block}.chapter-directory nav{margin-top:22px}.chapter-context,.chapter-architecture,.chapter-questions{gap:5vw}.chapter-layer-list article{grid-template-columns:1fr;gap:12px}.chapter-layer-marker{font-size:12px}.chapter-steps{gap:22px}.chapter-steps li{gap:10px;grid-template-columns:19px 1fr}.chapter-steps h3{font-size:18px}.chapter-step-name{font-size:27px}.chapter-application-list article{padding-right:23px}.chapter-application-list article+article{padding-left:23px}.chapter-application-list h3{font-size:22px}}
+@media(max-width:760px){
+ #business-chapters{--chapter-gutter:24px}
+ .chapter-directory{padding-block:30px}.chapter-directory>div>span{font-size:21px}.chapter-directory nav{gap:5px 20px;font-size:12px;margin-top:18px}.chapter-directory p{font-size:11px}
+ .story-chapter{padding-block:59px;scroll-margin-top:4px}.chapter-heading h2,.chapter-contact h2{font-size:32px;line-height:1.35;letter-spacing:-.045em}.chapter-kicker{font-size:11px;margin-bottom:22px;gap:13px}.chapter-lead{font-size:15px;line-height:1.9;margin-top:23px}
+ .chapter-context,.chapter-architecture,.chapter-questions,.chapter-contact{grid-template-columns:1fr;gap:33px}.chapter-heading-wide{display:block}.chapter-heading-wide>.chapter-lead{margin:24px 0 0}.chapter-context-content{padding-top:0}.chapter-definition{font-size:17px;line-height:1.85;margin-bottom:28px}.chapter-problems article{padding-block:21px}.chapter-problems h3{font-size:19px}.chapter-problems p{font-size:14px}
+ .chapter-flow-desktop{display:none}.chapter-flow-mobile{display:block}.chapter-flow-surface{padding:23px 0 16px;margin:29px -8px 34px}.chapter-flow .flow-label{font-size:17px}.chapter-flow .flow-sub{font-size:11px}.chapter-flow .flow-tag{font-size:9px;letter-spacing:.04em}.chapter-flow-surface figcaption{font-size:10px;padding-top:2px}
+ .chapter-steps{grid-template-columns:1fr;gap:27px}.chapter-steps li{grid-template-columns:24px 1fr;border-top:1px solid #263b4f;padding-top:21px;gap:12px}.chapter-step-name{font-size:28px;margin-bottom:14px}.chapter-steps h3{font-size:19px;margin-bottom:9px}.chapter-steps li>div>p:last-child{font-size:14px;line-height:1.85}
+ .chapter-layer-list article{grid-template-columns:1fr;gap:14px;padding-block:24px}.chapter-layer-marker{font-size:13px}.chapter-layer-list h3{font-size:20px;margin-bottom:9px}.chapter-layer-list p{font-size:14px}
+ .chapter-application-list{grid-template-columns:1fr;margin-top:32px}.chapter-application-list article{padding:28px 0}.chapter-application-list article+article{border-left:0;border-top:1px solid #314253;padding-left:0}.chapter-app-label{margin-bottom:17px;font-size:12px}.chapter-application-list h3{font-size:23px;margin-bottom:14px}.chapter-application-list p{font-size:14px;margin-bottom:20px}.chapter-application-list a{font-size:12px}
+ .chapter-faq summary{font-size:16px;padding-block:21px;gap:20px}.chapter-faq details>p{font-size:14px;padding-right:15px}.chapter-faq summary span{font-size:25px}
+ .chapter-contact{padding-bottom:35px;gap:26px}.chapter-contact>div:last-child>p{font-size:15px;line-height:1.9;margin-bottom:26px}.chapter-contact-link{font-size:13px;padding:15px 20px;min-height:50px;gap:30px}.chapter-standalone{font-size:12px;margin-top:18px}.chapter-source-note{font-size:10px;padding-bottom:32px}
+}
+@media(max-width:360px){.chapter-heading h2,.chapter-contact h2{font-size:28px}.chapter-directory nav{gap:4px 15px}.chapter-directory nav a{font-size:11px}.chapter-definition{font-size:16px}.chapter-flow .flow-label{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.chapter-flow-packet{animation:none;stroke-dasharray:none;opacity:.35}.business-chapter-set a::after,.business-chapter-set svg,.chapter-faq summary span{transition:none}}

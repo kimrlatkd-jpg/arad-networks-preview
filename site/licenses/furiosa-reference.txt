@@ -1,0 +1,7 @@
+Furiosa RNGD reference image
+Source: https://furiosa.ai/rngd
+Original asset: https://cdn.prod.website-files.com/69289524195a1f9e06ade49b/6a18ab7e01bbf3759ee6f768_RNGD%20stacked.avif
+Retrieved: 2026-12-04
+Use: Illustrative compute-hardware node in the AMLI architecture.
+An AI-assisted background extraction separates the foreground PCB from the original stacked product image.
+Furiosa and RNGD remain their respective owner's marks. This reference does not claim an ARAD product, partnership, certification, or confirmed integration.
