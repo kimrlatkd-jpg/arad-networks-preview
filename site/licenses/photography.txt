@@ -28,3 +28,7 @@ Original: https://images.pexels.com/photos/7616651/pexels-photo-7616651.jpeg?cs=
 rack-blue.jpg — panumas nikhomkhai
 Source: https://www.pexels.com/photo/computer-server-in-data-center-room-17489156/
 Original: https://images.pexels.com/photos/17489156/pexels-photo-17489156.jpeg?cs=srgb&dl=pexels-cookiecutter-17489156.jpg&fm=jpg
+
+
+V48 — 2026-12-04
+assets/v48/isolate.webp, accelerate.webp, connect.webp: AI-generated concept hardware visualizations made for this preview. They illustrate SPN, AMLI and field connectivity; they are not photographs or specification drawings of shipped products. Original PNGs, prompts and provenance are preserved in the private V48 production archive. No third-party customer or partner endorsement is implied.
