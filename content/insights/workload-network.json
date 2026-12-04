@@ -7,62 +7,62 @@
   "translations": {
     "ko": {
       "title": "GPU와 네트워크를 함께 봐야 하는 이유",
-      "summary": "AI 작업의 성능을 이해하려면 연산 사이의 데이터 이동도 살펴야 합니다.",
+      "summary": "공유 AI 인프라는 GPU뿐 아니라 네트워크·스토리지·호스트까지 테넌트 단위로 살펴야 합니다.",
       "image_alt": "네트워크와 서버 장비의 실제 사진",
       "sections": [
         {
-          "heading": "연산 사이에 있는 시간",
+          "heading": "공유 인프라의 경계는 어디까지일까요?",
           "paragraphs": [
-            "AI 작업은 연산만으로 이루어지지 않습니다. 데이터 이동과 작업 간 통신이 필요합니다. 공유 네트워크의 혼잡과 대기열은 성능에 영향을 줄 수 있지만, 모든 대기의 원인이 네트워크에 있는 것은 아닙니다."
+            "여러 테넌트가 AI 인프라를 함께 사용할 때는 GPU의 구분만으로 운영 범위를 설명하기 어렵습니다. 연산에 쓰이는 데이터는 네트워크를 지나고, 스토리지와 호스트의 자원을 사용합니다. 어떤 자원을 누가 사용하며, 사용이 끝난 뒤 어떤 상태로 돌아오는지 함께 살펴야 합니다."
           ]
         },
         {
-          "heading": "논리 경로와 전송 대기열",
+          "heading": "스위치에서 GPU까지, 다섯 개의 층",
           "paragraphs": [
-            "작업별 네트워크 영역을 나누는 것과 실제 장비의 전송 대기열을 관리하는 것은 서로 연결된 문제입니다. 아라드는 AMLI에서 작업의 논리 경로와 하드웨어 큐를 연계하는 구조를 검증하고 있습니다."
+            "AMLI(AI Multi-Layer Isolation)는 스위치·백엔드 패브릭, NIC, 스토리지, 호스트, GPU의 다섯 계층에 걸쳐 테넌트별 자원 할당과 회수, 격리 상태의 증적 관리를 연결하는 소프트웨어입니다. 제어평면은 각 계층에 필요한 구성을 테넌트 단위로 다룹니다."
           ]
         },
         {
-          "heading": "비교에는 같은 조건이 필요합니다",
+          "heading": "할당·회수·증명이 이어지는 수명주기",
           "paragraphs": [
-            "처리량이나 대기 시간을 비교하려면 워크로드, 데이터 크기, 동시 작업 수, 스위치 구성과 측정 구간이 같아야 합니다. 숫자 하나보다 무엇을 어떤 조건에서 측정했는지가 중요합니다."
+            "Bind는 테넌트 요청에 필요한 다섯 계층의 자원을 함께 예약하는 과정입니다. Reclaim은 사용 종료나 실패 뒤 자원과 설정을 역순으로 회수하는 과정입니다. Attest는 격리 상태를 측정하고 서명된 증적을 남기는 역할을 합니다. 각 단계는 개별 장비 설정을 넘어 자원의 전체 수명주기를 다루기 위한 설계입니다."
           ]
         },
         {
-          "heading": "현재의 검증 단계",
+          "heading": "현재 환경에서 검증할 범위를 정합니다",
           "paragraphs": [
-            "AMLI의 성능 효과는 검증 진행 중입니다. 아직 GPU 효율 향상률이나 처리량 개선 수치를 제시하지 않습니다. 도입 검토는 실제 운영 환경과 평가 항목을 함께 정하는 것부터 시작합니다."
+            "지원 가능한 격리 방식과 회수 절차는 GPU·NIC·스위치·스토리지 및 운영 환경에 따라 달라집니다. AMLI는 개발·검증 중인 구성으로, 도입 검토 시 테넌트 구성과 필요한 격리 수준, 회수 완료 조건, 증적 요구를 먼저 정합니다. 성능 효과와 운영 조건은 실제 환경에서 검증해야 합니다."
           ]
         }
       ]
     },
     "en": {
       "title": "Why look at GPUs and networks together?",
-      "summary": "Data movement between computation steps is part of understanding AI workload performance.",
+      "summary": "Shared AI infrastructure requires a tenant-level view of networks, storage and hosts as well as GPUs.",
       "image_alt": "Photograph of network and server equipment",
       "sections": [
         {
-          "heading": "The time between computation",
+          "heading": "Where does the boundary of shared infrastructure end?",
           "paragraphs": [
-            "AI workloads include data movement and communication as well as computation. Congestion and queues in shared networks can affect performance, but networking is not the cause of every delay."
+            "When multiple tenants share AI infrastructure, GPU separation alone does not describe the full operating boundary. Data travels through networks and uses storage and host resources. Operations must consider who uses each resource and the state it returns to when that use ends."
           ]
         },
         {
-          "heading": "Logical paths and transmission queues",
+          "heading": "Five layers, from switches to GPUs",
           "paragraphs": [
-            "Separating routing domains and managing hardware transmission queues are related challenges. ARAD is evaluating how AMLI links logical workload paths to hardware queues."
+            "AMLI (AI Multi-Layer Isolation) connects tenant resource allocation, reclamation and isolation evidence across five layers: switches and the back-end fabric, NICs, storage, hosts and GPUs. A control plane coordinates the configuration required at each layer for a tenant."
           ]
         },
         {
-          "heading": "Compare under controlled conditions",
+          "heading": "A lifecycle of Bind, Reclaim and Attest",
           "paragraphs": [
-            "Throughput and latency comparisons require controlled workloads, data sizes, concurrency, switch configurations and measurement intervals. Conditions matter as much as the resulting numbers."
+            "Bind reserves the resources required across all five layers for a tenant request. Reclaim returns resources and configuration in reverse order after completion or failure. Attest measures isolation state and produces signed evidence. Together, these functions describe a resource lifecycle extending beyond individual equipment settings."
           ]
         },
         {
-          "heading": "Current evaluation status",
+          "heading": "Define validation around the operating environment",
           "paragraphs": [
-            "AMLI performance effects are under validation. GPU utilisation gains and throughput improvements are not claimed at this stage. Evaluation begins by defining the operating environment and measurement criteria."
+            "Supported isolation methods and reclamation procedures depend on the GPUs, NICs, switches, storage and operating environment. AMLI is under development and validation. Evaluation begins with tenant structure, the required isolation level, reclamation completion criteria and evidence requirements. Performance effects and operating conditions must be validated in the actual environment."
           ]
         }
       ]
