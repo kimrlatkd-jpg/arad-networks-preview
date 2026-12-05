@@ -5,6 +5,7 @@
 .v49-diagram-scene .v49d-heading{font-size:21px;fill:#9eb0c0}
 .v49-diagram-scene .v49d-small{font-size:18px;fill:#8199af;letter-spacing:0}
 .v49-diagram-scene .v49d-tiny{font-size:17px;fill:#8fa5ba;letter-spacing:0}
+.v49-diagram-scene .v49d-note{font-size:16px;fill:#8b9cab;letter-spacing:0}
 .v49d-icon{fill:none;stroke:#9eb6cd;stroke-width:1.5}
 .v49d-guide,.v49d-control{fill:none;stroke:#6587a5;stroke-width:1;stroke-opacity:.5}
 .v49d-control{stroke-dasharray:3 5;stroke-opacity:.65}
@@ -21,5 +22,5 @@
 @keyframes v49d-packet{0%{stroke-dashoffset:1;opacity:0}8%{opacity:.82}75%{opacity:.82}100%{stroke-dashoffset:0;opacity:0}}
 @keyframes v49d-appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @keyframes v49d-hardware{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:760px){.v49-diagram-scene .v49d-label{font-size:25px}.v49-diagram-scene .v49d-heading{font-size:24px}.v49-diagram-scene .v49d-small{font-size:20px}.v49-diagram-scene .v49d-tiny{font-size:18px}}
+@media(max-width:760px){.v49-diagram-scene .v49d-label{font-size:27px}.v49-diagram-scene .v49d-heading{font-size:25px}.v49-diagram-scene .v49d-small{font-size:23px}.v49-diagram-scene .v49d-tiny{font-size:21px}.v49-diagram-scene .v49d-note{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.v49-diagram-scene *{animation:none!important}.v49-diagram-scene .v49d-fiber,.v49-diagram-scene .v49d-core{stroke-dashoffset:0}.v49-diagram-scene .v49d-bloom{opacity:.14}.v49-diagram-scene .v49d-packet{display:none}}
