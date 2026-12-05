@@ -62,7 +62,9 @@ jobs:
                       'assets/v53/hero-landscape-contours.json',
                       'assets/v53/hero-portrait-contours.json', 'assets/v53/README.md',
                       'assets/v54/hero-landscape-contours.json',
-                      'assets/v54/hero-portrait-contours.json', 'assets/v54/README.md'}
+                      'assets/v54/hero-portrait-contours.json', 'assets/v54/README.md',
+                      'assets/v55/hero-landscape-contours.json',
+                      'assets/v55/hero-portrait-contours.json', 'assets/v55/README.md'}
           folders = {'assets', 'en', 'pages', 'insights', 'licenses'}
           seen = set()
           total = 0
@@ -157,6 +159,11 @@ jobs:
           v54_contours = {'assets/v54/hero-landscape-contours.json': (3840, 2160),
                           'assets/v54/hero-portrait-contours.json': (2160, 3840)}
           v54_text = set(v54_contours) | {'assets/v54/README.md'}
+          v55_media = {f'assets/v55/hero-{orientation}-{quality}.mp4'
+                       for orientation in ('landscape', 'portrait') for quality in ('4k', 'hd')}
+          v55_contours = {'assets/v55/hero-landscape-contours.json': (3840, 2160),
+                          'assets/v55/hero-portrait-contours.json': (2160, 3840)}
+          v55_text = set(v55_contours) | {'assets/v55/README.md'}
           media |= v52_media
           required |= media | v52_text | {'v52-intro.js', 'v52-intro.css', 'v52-intro-config.js'}
           # Allow the reviewed V53 assets to be staged while V52.1 stays live.
@@ -177,6 +184,15 @@ jobs:
               required |= v54_media | v54_text | {
                   'v54-intro.js', 'v54-intro.css', 'v54-intro-config.js'}
           media |= v54_media
+          # V55 media can be staged while the V54 entrypoints remain active.
+          # Publishing any V55 runtime/entrypoint requires all seven V55 media/text files.
+          v55_referenced = (root / 'v55-intro.js').is_file() or any(
+              (root / name).is_file() and 'v55-intro.js' in (root / name).read_text(encoding='utf-8')
+              for name in ('index.html', 'index-en.html'))
+          if v55_referenced:
+              required |= v55_media | v55_text | {
+                  'v55-intro.js', 'v55-intro.css', 'v55-intro-config.js'}
+          media |= v55_media
           errors = []
           for name in sorted(required):
               file = root / name
@@ -194,7 +210,7 @@ jobs:
               elif p.is_file():
                   rel = p.relative_to(root)
                   if (any(part.startswith('.') for part in rel.parts)
-                          or (p.suffix.lower() not in allowed and rel.as_posix() not in (v52_text | v53_text | v54_text))):
+                          or (p.suffix.lower() not in allowed and rel.as_posix() not in (v52_text | v53_text | v54_text | v55_text))):
                       errors.append(f'Unexpected public file: {rel}')
                   if p.suffix.lower() in ('.html', '.css', '.js', '.svg', '.txt', '.xml', '.json', '.md'):
                       text = p.read_text(encoding='utf-8')
@@ -204,7 +220,7 @@ jobs:
               return (isinstance(value, (int, float)) and not isinstance(value, bool)
                       and math.isfinite(value) and 0 <= value <= 1)
 
-          for name, dimensions in {**v52_contours, **v53_contours, **v54_contours}.items():
+          for name, dimensions in {**v52_contours, **v53_contours, **v54_contours, **v55_contours}.items():
               p = root / name
               if not p.is_file():
                   continue  # Required-file check above already reports missing data.
@@ -238,7 +254,7 @@ jobs:
                   with p.open('rb') as f:
                       if p.stat().st_size < 1024 or b'ftyp' not in f.read(32):
                           errors.append(f'Invalid MP4 header: {name}')
-                  if name in (v52_media | v53_media | v54_media) and p.stat().st_size >= 25_000_000:
+                  if name in (v52_media | v53_media | v54_media | v55_media) and p.stat().st_size >= 25_000_000:
                       errors.append(f'Hero MP4 must be below 25 MB: {name}')
 
           def check_ref(page, value):
@@ -268,7 +284,7 @@ jobs:
                   check_ref(css, ref.strip())
           if errors:
               raise SystemExit('\n'.join(errors))
-          print(f'Validated {len(html_files)} HTML pages, {len(media)} MP4 files, V52/V53/V54 contour JSON files, and static local references')
+          print(f'Validated {len(html_files)} HTML pages, {len(media)} MP4 files, V52/V53/V54/V55 contour JSON files, and static local references')
           PY
 
       - name: Commit reviewed or generated static files if changed
