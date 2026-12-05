@@ -12,6 +12,7 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - ".github/workflows/pages.yml"
       - "content/insights/**"
       - "scripts/build_insights.py"
 
@@ -56,6 +57,8 @@ jobs:
           }
           allowed = {'.html', '.css', '.js', '.jpg', '.jpeg', '.png', '.webp',
                      '.svg', '.otf', '.ttf', '.woff', '.woff2', '.pdf', '.txt', '.mp4', '.xml'}
+          v52_text = {'assets/v52/hero-landscape-contours.json',
+                      'assets/v52/hero-portrait-contours.json', 'assets/v52/README.md'}
           folders = {'assets', 'en', 'pages', 'insights', 'licenses'}
           seen = set()
           total = 0
@@ -82,7 +85,7 @@ jobs:
                               continue
                           if len(rel.parts) > 1 and rel.parts[0] not in folders:
                               raise SystemExit(f'Unexpected site folder: {name}')
-                          if rel.suffix.lower() not in allowed or rel.as_posix() in seen:
+                          if (rel.suffix.lower() not in allowed and rel.as_posix() not in v52_text) or rel.as_posix() in seen:
                               raise SystemExit(f'Unexpected or duplicate file: {name}')
                           if archive_name == 'media.zip' and name not in media:
                               raise SystemExit(f'Unexpected media file: {name}')
@@ -126,7 +129,7 @@ jobs:
           from pathlib import Path
           from html.parser import HTMLParser
           from urllib.parse import urlsplit, unquote
-          import re
+          import json, math, re
 
           root = Path('site').resolve()
           required = {'index.html', 'index-en.html'}
@@ -135,7 +138,13 @@ jobs:
                               ('isolate', 'accelerate', 'connect', 'insights', 'resources', 'company', 'contact'))
           media = {'assets/intro-16x9-web.mp4', 'assets/intro-21x9-web.mp4',
                    'assets/idle-16x9-web.mp4', 'assets/idle-21x9-web.mp4'}
-          required |= media
+          v52_media = {f'assets/v52/hero-{orientation}-{quality}.mp4'
+                       for orientation in ('landscape', 'portrait') for quality in ('4k', 'hd')}
+          v52_contours = {'assets/v52/hero-landscape-contours.json': (3840, 2160),
+                          'assets/v52/hero-portrait-contours.json': (2160, 3840)}
+          v52_text = set(v52_contours) | {'assets/v52/README.md'}
+          media |= v52_media
+          required |= media | v52_text | {'v52-intro.js', 'v52-intro.css', 'v52-intro-config.js'}
           errors = []
           for name in sorted(required):
               file = root / name
@@ -152,18 +161,53 @@ jobs:
                   errors.append(f'Symlink rejected: {p.relative_to(root)}')
               elif p.is_file():
                   rel = p.relative_to(root)
-                  if any(part.startswith('.') for part in rel.parts) or p.suffix.lower() not in allowed:
+                  if (any(part.startswith('.') for part in rel.parts)
+                          or (p.suffix.lower() not in allowed and rel.as_posix() not in v52_text)):
                       errors.append(f'Unexpected public file: {rel}')
-                  if p.suffix in ('.html', '.css', '.js', '.svg', '.txt', '.xml'):
+                  if p.suffix.lower() in ('.html', '.css', '.js', '.svg', '.txt', '.xml', '.json', '.md'):
                       text = p.read_text(encoding='utf-8')
                       if re.search(r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|/Users/|file://|https?://(?:localhost|127\.0\.0\.1)', text):
                           errors.append(f'Credential/local-only reference marker: {rel}')
+          def normalized(value):
+              return (isinstance(value, (int, float)) and not isinstance(value, bool)
+                      and math.isfinite(value) and 0 <= value <= 1)
+
+          for name, dimensions in v52_contours.items():
+              p = root / name
+              if not p.is_file():
+                  continue  # Required-file check above already reports missing data.
+              if not 0 < p.stat().st_size <= 100_000:
+                  errors.append(f'Contour JSON must be at most 100 KB: {name}')
+                  continue
+              try:
+                  data = json.loads(p.read_text(encoding='utf-8'))
+                  if not isinstance(data, dict) or (data.get('width'), data.get('height')) != dimensions:
+                      raise ValueError('incorrect native video dimensions')
+                  ink = data.get('ink')
+                  if (not isinstance(ink, dict)
+                          or not all(normalized(ink.get(k)) for k in ('left', 'top', 'right', 'bottom'))
+                          or ink['left'] >= ink['right'] or ink['top'] >= ink['bottom']):
+                      raise ValueError('invalid normalized ink bounds')
+                  contours = data.get('contours')
+                  if not isinstance(contours, list) or not 1 <= len(contours) <= 256:
+                      raise ValueError('expected a nonempty bounded contour list')
+                  for contour in contours:
+                      points = contour.get('points') if isinstance(contour, dict) else None
+                      if (not isinstance(points, list) or not 3 <= len(points) <= 10_000
+                              or any(not isinstance(point, list) or len(point) != 2
+                                     or not all(normalized(v) for v in point) for point in points)):
+                          raise ValueError('invalid normalized contour points')
+              except (ValueError, TypeError, UnicodeError) as exc:
+                  errors.append(f'Invalid V52 contour JSON: {name}: {exc}')
+
           for name in sorted(media):
               p = root / name
               if p.is_file():
                   with p.open('rb') as f:
                       if p.stat().st_size < 1024 or b'ftyp' not in f.read(32):
                           errors.append(f'Invalid MP4 header: {name}')
+                  if name in v52_media and p.stat().st_size >= 25_000_000:
+                      errors.append(f'V52 MP4 must be below 25 MB: {name}')
 
           def check_ref(page, value):
               if not value:
@@ -192,7 +236,7 @@ jobs:
                   check_ref(css, ref.strip())
           if errors:
               raise SystemExit('\n'.join(errors))
-          print(f'Validated {len(html_files)} HTML pages, four MP4 files, and static local references')
+          print(f'Validated {len(html_files)} HTML pages, {len(media)} MP4 files, two V52 contour JSON files, and static local references')
           PY
 
       - name: Commit reviewed or generated static files if changed
