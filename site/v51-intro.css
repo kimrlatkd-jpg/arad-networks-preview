@@ -31,5 +31,7 @@
 .v50-composing .v49d-packet{opacity:0}
 @media(prefers-reduced-motion:reduce){#v48-intro-canvas.v50-transition-canvas{display:none}}
 
-/* The video is decoded as a WebGL texture, never displayed as a second layer. */
-.v51-light-source{position:absolute;width:1px!important;height:1px!important;inset:auto auto 0 0;opacity:0;pointer-events:none;clip-path:inset(50%)}
+/* Keep the silent decode surface in the viewport for Safari playback policy.
+   The opaque canvas owns the visible composition, including the black start. */
+.v51-light-source{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:1;pointer-events:none;z-index:-1}
+#v48-intro-canvas{background:#000}
