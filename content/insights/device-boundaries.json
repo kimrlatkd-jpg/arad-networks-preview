@@ -6,7 +6,7 @@
   "image": "assets/photography/rack-front.jpg",
   "translations": {
     "ko": {
-      "title": "네트워크 분리는 어디에서 시작할까요?",
+      "title": "망분리는 기기의 통신 관계에서 시작해야 합니다",
       "summary": "기기 목록보다 먼저 살펴야 할 것은 기기 사이의 통신 관계입니다.",
       "image_alt": "네트워크와 서버 장비의 실제 사진",
       "sections": [
@@ -37,7 +37,7 @@
       ]
     },
     "en": {
-      "title": "Where does network separation begin?",
+      "title": "Network separation starts with device communications",
       "summary": "Start by understanding how devices communicate, not just what devices exist.",
       "image_alt": "Photograph of network and server equipment",
       "sections": [

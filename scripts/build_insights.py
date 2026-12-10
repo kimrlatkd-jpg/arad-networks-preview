@@ -18,8 +18,8 @@ REPO = 'https://github.com/kimrlatkd-jpg/arad-networks-preview'
 CATEGORIES = {'isolate': 'Isolate AI', 'accelerate': 'Accelerate AI', 'connect': 'Connect AI'}
 RESERVED = {'insights', 'manage', 'insights-manage', 'isolate', 'accelerate', 'connect', 'company', 'resources', 'contact', 'index'}
 COPY = {
- 'ko': {'title':'기술과 현장을 잇는 이야기', 'lead':'네트워크의 구조부터 AI 인프라, 현장의 연결까지. 연결을 설계하고 운영할 때 살펴야 할 질문을 나눕니다.', 'all':'모든 글', 'read':'글 읽기', 'back':'인사이트로 돌아가기', 'manage':'글 작성·관리', 'filter':'글 주제', 'search':'제목·내용 검색', 'placeholder':'궁금한 주제를 찾아보세요', 'rss':'RSS 구독', 'count':'개의 글', 'author':'아라드 네트웍스', 'type':'기술 이야기', 'contents':'이 글의 내용', 'related':'함께 읽어보세요', 'explore':'이 기술이 적용되는 분야', 'credit':'적용 환경을 설명하는 사진이며, 아라드 구축 현장 사진은 아닙니다.', 'empty':'검색 결과가 없습니다.', 'clear':'검색과 필터 초기화', 'copy':'링크 복사', 'copied':'링크를 복사했습니다.', 'edit':'원고 수정', 'date':'게시', 'updated':'수정', 'management':'글 관리 안내'},
- 'en': {'title':'Technology in practice.', 'lead':'From network architecture to AI infrastructure and connectivity in the field. Questions that help us design and operate connections.', 'all':'All articles', 'read':'Read article', 'back':'Back to insights', 'manage':'Write & manage', 'filter':'Article topic', 'search':'Search titles and articles', 'placeholder':'Find a topic', 'rss':'RSS feed', 'count':' articles', 'author':'ARAD Networks', 'type':'Technology note', 'contents':'In this article', 'related':'Continue reading', 'explore':'Explore this field', 'credit':'An illustrative environment photograph, not an ARAD installation.', 'empty':'No matching articles.', 'clear':'Reset search and filters', 'copy':'Copy link', 'copied':'Link copied.', 'edit':'Edit source', 'date':'Published', 'updated':'Updated', 'management':'Editorial guide'}
+ 'ko': {'title':'인사이트', 'lead':'기기와 AI 인프라, 현장의 연결을 어떻게 설계해야 하는지 아라드의 관점을 전합니다.', 'all':'모든 글', 'read':'글 읽기', 'back':'인사이트로 돌아가기', 'manage':'글 작성·관리', 'filter':'글 주제', 'search':'제목·내용 검색', 'placeholder':'궁금한 주제를 찾아보세요', 'rss':'RSS 구독', 'count':'개의 글', 'author':'아라드 네트웍스', 'type':'아라드의 관점', 'contents':'이 글의 내용', 'related':'함께 읽어보세요', 'explore':'이 기술이 적용되는 분야', 'credit':'적용 환경을 설명하는 사진이며, 아라드 구축 현장 사진은 아닙니다.', 'empty':'검색 결과가 없습니다.', 'clear':'검색과 필터 초기화', 'copy':'링크 복사', 'copied':'링크를 복사했습니다.', 'edit':'원고 수정', 'date':'게시', 'updated':'수정', 'management':'글 관리 안내'},
+ 'en': {'title':'Insights', 'lead':'ARAD’s perspective on connecting devices, AI infrastructure and the field.', 'all':'All articles', 'read':'Read article', 'back':'Back to insights', 'manage':'Write & manage', 'filter':'Article topic', 'search':'Search titles and articles', 'placeholder':'Find a topic', 'rss':'RSS feed', 'count':' articles', 'author':'ARAD Networks', 'type':'ARAD perspective', 'contents':'In this article', 'related':'Continue reading', 'explore':'Explore this field', 'credit':'An illustrative environment photograph, not an ARAD installation.', 'empty':'No matching articles.', 'clear':'Reset search and filters', 'copy':'Copy link', 'copied':'Link copied.', 'edit':'Edit source', 'date':'Published', 'updated':'Updated', 'management':'Editorial guide'}
 }
 
 def h(value): return escape(str(value), quote=True)
@@ -67,7 +67,7 @@ def meta(post,t,lang):
 def page(template,main,title,summary,url,lang,alternate,kind='website',schema=None,image=None):
  if not re.search(r'<main\b[^>]*>.*?</main>',template,re.S):raise ValueError('Template has no main')
  p=re.sub(r'(<main\b[^>]*>).*?(</main>)',lambda m:m[1]+main+m[2],template,count=1,flags=re.S)
- p=re.sub(r'(<body\b[^>]*class=")[^"]*',r'\1a-site b-site',p,count=1)
+ p=re.sub(r'(<body\b[^>]*class=")[^"]*',r'\1a-site b-site arad-review',p,count=1)
  p=re.sub(r'<title>.*?</title>',f'<title>{h(title)} — ARAD Networks</title>',p,count=1)
  for prop,value in [('description',summary),('og:title',title+' — ARAD Networks'),('og:description',summary),('og:type',kind)]:
   p=re.sub(r'(<meta (?:name|property)="'+re.escape(prop)+r'" content=")[^"]*(")',lambda m:m[1]+h(value)+m[2],p,count=1)
@@ -76,6 +76,8 @@ def page(template,main,title,summary,url,lang,alternate,kind='website',schema=No
  p=re.sub(r'<(?:link|script)\b[^>]*(?:blog\.css|blog\.js)[^>]*>(?:</script>)?','',p)
  p=re.sub(r'<meta property="og:(?:url|image)"[^>]*>','',p)
  other='en' if lang=='ko' else 'ko'
+ p=re.sub(r'(<a\b[^>]*href=")[^"]*(" lang="'+other+r'" hreflang="'+other+r'")',
+          lambda m:m[1]+'../'+alternate+m[2],p,count=1)
  p=re.sub(r'(<a\b[^>]*href=")[^"]*(" lang="'+other+r'")',lambda m:m[1]+'../'+alternate+m[2],p)
  feed='feed.xml' if lang=='ko' else 'feed-en.xml'
  extra=f'<link rel="stylesheet" href="../blog.css?v=40"><script src="../blog.js?v=40" defer></script><link rel="canonical" href="{h(url)}"><meta property="og:url" content="{h(url)}"><link rel="alternate" hreflang="{other}" href="{BASE+alternate}"><link rel="alternate" type="application/rss+xml" title="ARAD Insights" href="../insights/{feed}">'
@@ -96,7 +98,7 @@ def story(p,lang,featured=False,compact=False):
 def listing(posts,lang):
  c=COPY[lang];feed='feed.xml' if lang=='ko' else 'feed-en.xml'
  filters=''.join(f'<button type="button" data-blog-filter="{key}" aria-pressed="false">{name}</button>' for key,name in CATEGORIES.items())
- return f'''<div class="b-journal"><header class="b-masthead b-shell"><p class="b-wordmark">Insights</p><div class="b-introduction"><h1>{c['title']}</h1><p>{c['lead']}</p></div></header><section class="b-archive b-shell" aria-label="Insights"><div class="b-tools"><div class="b-filters" role="group" aria-label="{c['filter']}"><button type="button" data-blog-filter="all" aria-pressed="true">{c['all']}</button>{filters}</div><label class="b-search"><span class="sr-only">{c['search']}</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" data-blog-search placeholder="{c['placeholder']}" autocomplete="off"></label></div><div class="b-result-line"><p data-blog-status role="status" aria-live="polite">{len(posts)}{c['count']}</p><a href="../insights/{feed}">{c['rss']}</a></div><div class="b-stories">{''.join(story(p,lang,i==0) for i,p in enumerate(posts))}</div><div class="b-empty" data-blog-empty hidden><p>{c['empty']}</p><button type="button" data-blog-reset>{c['clear']}</button></div><footer class="b-journal-end"><span>ARAD Networks</span><a href="../{manage_route(lang)}">{c['manage']}</a></footer></section></div>'''
+ return f'''<div class="b-journal"><header class="b-masthead b-shell"><div class="b-introduction"><h1>{c['title']}</h1><p>{c['lead']}</p></div></header><section class="b-archive b-shell" aria-label="Insights"><div class="b-tools"><div class="b-filters" role="group" aria-label="{c['filter']}"><button type="button" data-blog-filter="all" aria-pressed="true">{c['all']}</button>{filters}</div><label class="b-search"><span class="sr-only">{c['search']}</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" data-blog-search placeholder="{c['placeholder']}" autocomplete="off"></label></div><div class="b-result-line"><p data-blog-status role="status" aria-live="polite">{len(posts)}{c['count']}</p><a href="../insights/{feed}">{c['rss']}</a></div><div class="b-stories">{''.join(story(p,lang) for p in posts)}</div><div class="b-empty" data-blog-empty hidden><p>{c['empty']}</p><button type="button" data-blog-reset>{c['clear']}</button></div><footer class="b-journal-end"><span>ARAD Networks</span><a href="../{manage_route(lang)}">{c['manage']}</a></footer></section></div>'''
 
 def article(p,lang,available):
  t=p['translations'][lang];c=COPY[lang]
@@ -156,7 +158,7 @@ def main():
     if (site/path).is_file() and 'data-arad-blog' in (site/path).read_text():remove.append(path)
     continue
    t=p['translations'][lang];url=BASE+path
-   schema={'@context':'https://schema.org','@type':'BlogPosting','headline':t['title'],'description':t['summary'],'inLanguage':lang,'url':url,'mainEntityOfPage':{'@type':'WebPage','@id':url},'image':BASE+p['image'],'articleSection':CATEGORIES[p['category']],'articleBody':'\n\n'.join(s['heading']+'\n'+'\n'.join(s['paragraphs']) for s in t['sections']),'publisher':{'@type':'Organization','name':'ARAD Networks','url':BASE,'logo':{'@type':'ImageObject','url':BASE+'assets/arad-networks-logo.svg'}},'author':{'@type':'Person' if t.get('author') else 'Organization','name':t.get('author') or 'ARAD Networks'}}
+   schema={'@context':'https://schema.org','@type':'BlogPosting','headline':t['title'],'description':t['summary'],'inLanguage':lang,'url':url,'mainEntityOfPage':{'@type':'WebPage','@id':url},'image':BASE+p['image'],'articleSection':CATEGORIES[p['category']],'articleBody':'\n\n'.join(s['heading']+'\n'+'\n'.join(s['paragraphs']) for s in t['sections']),'publisher':{'@id':'https://aradnetworks.com/#org','@type':'Organization','name':'ARAD Networks'},'author':{'@type':'Person' if t.get('author') else 'Organization','name':t.get('author') or 'ARAD Networks'}}
    if p.get('date'):schema['datePublished']=p['date']
    if p.get('updated'):schema['dateModified']=p['updated']
    output[path]=page(templates[lang],article(p,lang,available),t['title'],t['summary'],url,lang,route(other,p['slug']) if other in p['translations'] else route(other),'article',schema,p['image'])

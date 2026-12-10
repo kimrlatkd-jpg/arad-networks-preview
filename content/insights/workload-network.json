@@ -6,7 +6,7 @@
   "image": "assets/photography/rack-blue.jpg",
   "translations": {
     "ko": {
-      "title": "GPU와 네트워크를 함께 봐야 하는 이유",
+      "title": "GPU만 나눠서는 AI 인프라의 경계를 설명할 수 없습니다",
       "summary": "공유 AI 인프라는 GPU뿐 아니라 네트워크·스토리지·호스트까지 테넌트 단위로 살펴야 합니다.",
       "image_alt": "네트워크와 서버 장비의 실제 사진",
       "sections": [
@@ -37,7 +37,7 @@
       ]
     },
     "en": {
-      "title": "Why look at GPUs and networks together?",
+      "title": "AI infrastructure needs boundaries beyond the GPU",
       "summary": "Shared AI infrastructure requires a tenant-level view of networks, storage and hosts as well as GPUs.",
       "image_alt": "Photograph of network and server equipment",
       "sections": [
