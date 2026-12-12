@@ -14,7 +14,7 @@
   }
 
   document.addEventListener('click', event => {
-    if (!header.contains(event.target) || event.target.closest('.arad-submenu a')) closeMenus();
+    if (!header.contains(event.target) || event.target.closest('.arad-submenu a, .arad-contact-link')) closeMenus();
   });
 
   document.addEventListener('keydown', event => {
@@ -25,36 +25,15 @@
     opened.querySelector('summary').focus();
   });
 
-  const updateBusiness = key => {
-    header.querySelector('.arad-connect-menu')?.toggleAttribute('data-current', key === 'connect');
-    for (const link of header.querySelectorAll('[data-topic-link]')) {
-      if (link.dataset.topicLink === key) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
-  };
-  const currentBusiness = window.ARADHomeV49?.getState().active;
-  if (currentBusiness) updateBusiness(currentBusiness);
-  document.addEventListener('arad:business-change', event => updateBusiness(event.detail.key));
-
-  const partners = document.querySelector('.arad-partner-band');
-  if (partners) {
-    const track = partners.querySelector('.arad-logo-track');
-    const sequence = partners.querySelector('.arad-logo-set');
-    const pause = partners.querySelector('.arad-logo-pause');
-    const setSpeed = () => {
-      const width = sequence.getBoundingClientRect().width;
-      track.style.setProperty('--logo-duration', `${width / 36}s`);
-    };
-    setSpeed();
-    new ResizeObserver(setSpeed).observe(sequence);
-    track.classList.add('is-moving');
-    pause.hidden = false;
-    pause.addEventListener('click', () => {
-      const paused = pause.getAttribute('aria-pressed') !== 'true';
-      pause.setAttribute('aria-pressed', String(paused));
-      partners.classList.toggle('is-paused', paused);
-    });
-  }
+  const newsletter = document.querySelector('[data-newsletter]');
+  newsletter?.addEventListener('submit', event => {
+    event.preventDefault();
+    const email = newsletter.elements.email.value.trim();
+    const isEnglish = document.documentElement.lang === 'en';
+    const subject = isEnglish ? 'ARAD newsletter subscription request' : '아라드 뉴스레터 구독 요청';
+    const body = (isEnglish ? 'Please send the ARAD newsletter to ' : '아라드 뉴스레터 구독 이메일 주소입니다. ') + email;
+    window.location.href = newsletter.getAttribute('action') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
 
   const opening = document.querySelector('.arad-opening-copy');
   const business = document.getElementById('business');

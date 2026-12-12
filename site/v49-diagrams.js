@@ -18,9 +18,9 @@
   }
   function verticalRoute(d,id,delay=.65,color=colors[0],width=11){return `<g class="v49d-light" style="color:${color};--d:${delay}s"><path d="${d}" class="v49d-bloom" stroke-width="${width}" filter="url(#${id}-glow)"/>${Array.from({length:9},(_,i)=>`<path d="${d}" transform="translate(${(i-4)*1.2} 0)" class="v49d-fiber" pathLength="1" style="--d:${delay+i*.018}s;opacity:.3"/>`).join('')}<path d="${d}" class="v49d-core" pathLength="1"/><path d="${d}" class="v49d-packet" pathLength="1" style="--p:${delay+1.2}s"/></g>`;}
   function hardware(type,x,y,w,h,extra=''){
-    const crops={controller:['v48/isolate.webp','120 548 1440 329'],gateway:['v48/isolate.webp','120 321 1440 226'],server:['v48/accelerate.webp','30 275 1610 650'],plc:['v48/connect.webp','51 455 397 390'],wifi:['v48/connect.webp','480 401 591 440'],edge:['v48/connect.webp','1083 420 551 425'],gpu:['v49/furiosa-rngd-cutout.webp','0 0 1873 840']};
-    const [src,crop]=crops[type];const [cx,cy,cw,ch]=crop.split(' ').map(Number);const clip='v49d-crop-'+(++serial);
-    return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${crop}" preserveAspectRatio="xMidYMid meet" class="v49d-hardware ${extra}"><defs><clipPath id="${clip}"><rect x="${cx}" y="${cy}" width="${cw}" height="${ch}"/></clipPath></defs><image href="${base+src}" width="${type==='gpu'?1873:1680}" height="${type==='gpu'?840:945}" clip-path="url(#${clip})"/></svg>`;
+    const crops={controller:['v48/isolate.webp','120 548 1440 329'],gateway:['v48/isolate.webp','120 321 1440 226'],server:['v48/accelerate.webp','30 275 1610 650'],plc:['v48/connect.webp','51 455 397 390'],edge:['v48/connect.webp','1083 420 551 425'],gpu:['v57/nvidia-h100-sxm.jpg','320 206 976 490',1600,900]};
+    const [src,crop,imageWidth=1680,imageHeight=945]=crops[type];const [cx,cy,cw,ch]=crop.split(' ').map(Number);const clip='v49d-crop-'+(++serial);
+    return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${crop}" preserveAspectRatio="xMidYMid meet" class="v49d-hardware ${extra}"><defs><clipPath id="${clip}"><rect x="${cx}" y="${cy}" width="${cw}" height="${ch}"/></clipPath></defs><image href="${base+src}" width="${imageWidth}" height="${imageHeight}" clip-path="url(#${clip})"/></svg>`;
   }
   function device(x,y,kind,label,id){
     let art=kind==='camera'?`<path d="M${x+18} ${y+26}h27v19h-27zM${x+45} ${y+31}l10-5v19l-10-5M${x+31} ${y+45}v9m-9 0h18"/>`:kind==='sensor'?`<circle cx="${x+35}" cy="${y+35}" r="7"/><path d="M${x+22} ${y+24}a17 17 0 0 0 0 23m26-23a17 17 0 0 1 0 23M${x+35} ${y+45}v10"/>`:`<rect x="${x+15}" y="${y+22}" width="40" height="26" rx="2"/><path d="M${x+35} ${y+48}v8m-12 0h24"/>`;
@@ -88,11 +88,20 @@
     });
     s+=text(345,669,'One reservation spans all five resource layers.','v49d-small');
     s+=text(345,699,'Allocate together. Recover together. Record the evidence.','v49d-small');
-    s+=line('M29 724H1251','v49d-guide');
+    s+=line('M29 724H1014','v49d-guide');
     s+=text(29,746,'Tenant resource reservations','v49d-note');
-    s+=hardware('gpu',1050,636,158,71);
-    s+=`<a href="https://furiosa.ai/rngd" target="_blank" rel="noopener noreferrer" aria-label="Furiosa RNGD NPU illustration only, integration not specified">${text(1251,746,'Furiosa RNGD · NPU reference only ↗','v49d-note','end')}</a>`;
+    s+=hardware('gpu',1044,631,170,82,'arad-gpu-photo');
+    s+=text(1129,729,'NVIDIA H100 GPU','v49d-note','middle');
     return s;
+  }
+  const connectivity = [
+    { label: 'PLC', method: 'Power-line communication', field: 'Existing power lines', model: 'plc' },
+    { label: 'LTE', method: 'Tunnel signal relay', field: 'Underground worksites' },
+    { label: '5G', method: 'Dedicated site network', field: 'Field operations', model: 'edge' }
+  ];
+  function connectivityImage(method,x,y,w,h){
+    if (method.model) return hardware(method.model,x,y,w,h);
+    return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="65 125 430 350" preserveAspectRatio="xMidYMid slice" overflow="hidden" class="arad-lte-reference"><image href="${base}cases/tunnel-lte.jpg" width="560" height="722"/></svg>`;
   }
   function connect(id){
     let s=`<ellipse cx="642" cy="391" rx="490" ry="327" fill="url(#${id}-pool)"/>`;
@@ -100,17 +109,17 @@
     s+=plate(400,68,480,94,id)+text(640,107,'AI application services','v49d-label','middle')+text(640,137,'Video · Environment · Operations','v49d-small','middle');
     s+=plate(292,238,696,94,id)+text(640,276,'IoT data collection','v49d-label','middle')+text(640,307,'Data services above the connectivity infrastructure','v49d-small','middle');
     s+=verticalRoute('M640 238V162',id,1.3,colors[0],15);
-    const nodes=[{x:36,mid:210,label:'Power-line access',sub:'PLC · Master & remote units',type:'plc',field:'Existing power lines',c:colors[2]},{x:466,mid:640,label:'Wi-Fi mesh access',sub:'Interconnected wireless nodes',type:'wifi',field:'Wireless mesh links',c:colors[1]},{x:896,mid:1070,label:'Private 5G access',sub:'Core · Radio · Terminals',type:'edge',field:'Dedicated site network',c:colors[0]}];
-    nodes.forEach((n,i)=>{
-      s+=plate(n.x,466,348,200,id);
-      s+=hardware(n.type,n.x+88,517,172,112);
-      s+=text(n.mid,498,n.label,'v49d-label','middle')+text(n.mid,651,n.sub,'v49d-small','middle');
-      s+=verticalRoute(`M${n.mid} 466V415C${n.mid} 366 ${i===0?450:i===1?640:830} 383 ${i===0?450:i===1?640:830} 332`,id,.7+i*.14,n.c,12);
-      s+=dot(n.mid,466,n.c);
-      s+=line(`M${n.mid} 666V689`,'v49d-control');
-      s+=text(n.mid,718,n.field,'v49d-small','middle');
+    connectivity.forEach((method,i)=>{
+      const x=36+i*430, mid=x+174, join=450+i*190, color=colors[2-i];
+      s+=plate(x,466,348,200,id);
+      s+=connectivityImage(method,x+88,517,172,112);
+      s+=text(mid,498,method.label,'v49d-label','middle')+text(mid,651,method.method,'v49d-small','middle');
+      s+=verticalRoute(`M${mid} 466V415C${mid} 366 ${join} 383 ${join} 332`,id,.7+i*.14,color,12);
+      s+=dot(mid,466,color);
+      s+=line(`M${mid} 666V689`,'v49d-control');
+      s+=text(mid,718,method.field,'v49d-small','middle');
     });
-    s+=text(40,746,'Equipment illustrations · connectivity methods, not specific product models','v49d-note');
+    s+=text(40,746,'Equipment and site illustrations','v49d-note');
     return s;
   }
   function mobileIsolate(id){
@@ -162,17 +171,22 @@
     });
     s+=text(24,838,'One reservation, all five layers.','v49d-label');
     s+=text(24,872,'Allocate · Recover · Record','v49d-small');
-    s+=hardware('gpu',467,815,145,64);
+    s+=hardware('gpu',467,815,145,64,'arad-gpu-photo');
     s+=line('M24 899H616','v49d-guide');
-    s+=`<a href="https://furiosa.ai/rngd" target="_blank" rel="noopener noreferrer" aria-label="Furiosa RNGD NPU illustration only, integration not specified">${text(320,933,'Furiosa RNGD · NPU reference only ↗','v49d-note','middle')}</a>`;return s;
+    s+=text(539,925,'NVIDIA H100 GPU','v49d-note','middle');return s;
   }
   function mobileConnect(id){
     let s=plate(100,20,440,102,id)+text(320,63,'AI application services','v49d-label','middle')+text(320,96,'Video · Environment · Operations','v49d-small','middle');
     s+=plate(68,204,504,91,id)+text(320,247,'IoT data collection','v49d-label','middle')+text(320,278,'Data services above the network','v49d-small','middle');
     s+=verticalRoute('M320 204V122',id,1.35,colors[0],13);
-    const nodes=[{y:400,label:'Power-line access',sub:'PLC · Master & remote units',type:'plc'},{y:591,label:'Wi-Fi mesh access',sub:'Wireless mesh nodes',type:'wifi'},{y:782,label:'Private 5G access',sub:'Core · Radio · Terminals',type:'edge'}];
-    nodes.forEach((n,i)=>{s+=plate(135,n.y-42,481,147,id)+hardware(n.type,146,n.y-29,147,120)+text(310,n.y+9,n.label,'v49d-label')+text(310,n.y+45,n.sub,'v49d-small');s+=verticalRoute(`M135 ${n.y+29}H104C74 ${n.y+29} 73 ${n.y+10} 73 ${n.y-12}V346C73 316 145 317 188 295`,id,.65+i*.18,colors[i],9);s+=dot(135,n.y+29,colors[i]);});
-    s+=text(320,933,'Equipment illustrations · connectivity methods','v49d-note','middle');
+    connectivity.forEach((method,i)=>{
+      const y=400+i*191;
+      s+=plate(135,y-42,481,147,id)+connectivityImage(method,146,y-29,147,120);
+      s+=text(310,y+9,method.label,'v49d-label')+text(310,y+45,method.method,'v49d-small');
+      s+=verticalRoute(`M135 ${y+29}H104C74 ${y+29} 73 ${y+10} 73 ${y-12}V346C73 316 145 317 188 295`,id,.65+i*.18,colors[i],9);
+      s+=dot(135,y+29,colors[i]);
+    });
+    s+=text(320,933,'Equipment and site illustrations','v49d-note','middle');
     return s;
   }
   const desktop = {isolate,accelerate,connect};
@@ -181,7 +195,7 @@
     if(!mount||!desktop[key])return;
     mounted.set(mount,key);mount.classList.add('v49-diagram-scene');mount.dataset.scene=key;
     const narrow=matchMedia('(max-width:760px)').matches;const id='arad49d-'+(++serial);
-    const title={isolate:'SPN: field devices through Point Gateways and encrypted tunnels to independent Service Gateway VRFs and permitted services. SPN Controller manages policy through a separate control plane.',accelerate:'AMLI software: tenant reservations span fabric, NIC, storage, host and GPU resources. Furiosa RNGD is a separate NPU illustration, not a confirmed AMLI integration.',connect:'Connectivity methods illustrated by conceptual equipment, with separate IoT data collection and AI application services. PLC means power-line communication.'}[key];
+    const title={isolate:'SPN: field devices through Point Gateways and encrypted tunnels to independent Service Gateway VRFs and permitted services. SPN Controller manages policy through a separate control plane.',accelerate:'AMLI software: tenant reservations span fabric, NIC, storage, host and GPU resources. An NVIDIA H100 illustrates the GPU layer.',connect:'Field data flows from PLC, LTE relay or 5G connectivity through IoT data collection to AI application services.'}[key];
     mount.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${narrow?'0 0 640 950':'0 0 1280 750'}" role="img" aria-labelledby="${id}-title"><title id="${id}-title">${title}</title>${defs(id)}${(narrow?mobile:desktop)[key](id)}</svg>`;
     mount.dataset.layout=narrow?'mobile':'desktop';
     return {key,layout:mount.dataset.layout,id};
