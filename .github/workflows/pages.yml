@@ -12,6 +12,7 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "review-v57-11.zip"
       - ".github/workflows/pages.yml"
       - "content/insights/**"
       - "scripts/build_insights.py"
@@ -316,6 +317,59 @@ jobs:
             git commit -m "Update reviewed ARAD site and editorial content"
             git push origin HEAD:main
           fi
+
+      - name: Assemble separate V57.11 review directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from hashlib import sha256
+          from pathlib import Path, PurePosixPath
+          from urllib.parse import quote
+          from urllib.request import urlopen
+          from zipfile import ZipFile
+          import json
+
+          site = Path('site').resolve()
+          review = site / 'review/v57-11'
+          baseline = 'https://raw.githubusercontent.com/kimrlatkd-jpg/arad-networks-preview/3513bda734479662c6364706fa90cc9241516e3b/site/'
+          bundle = Path('review-v57-11.zip')
+          if not bundle.is_file():
+              raise SystemExit('V57.11 review archive is missing')
+
+          allowed = {'.html','.css','.js','.jpg','.jpeg','.png','.webp','.svg','.otf','.ttf','.woff','.woff2','.pdf','.txt','.xml'}
+          with ZipFile(bundle) as zipped:
+              manifest = json.loads(zipped.read('manifest.json'))
+              files = manifest['overlay_files']
+              base_files = manifest['base_files']
+              if files.keys() & base_files.keys() or len(files) + len(base_files) > 360:
+                  raise SystemExit('Bad review manifest')
+              if set(zipped.namelist()) != {'manifest.json', *('files/'+name for name in files)}:
+                  raise SystemExit('Unlisted review file')
+              for name,digest in {**files,**base_files}.items():
+                  rel = PurePosixPath(name)
+                  if (rel.is_absolute() or rel.as_posix()!=name or any(part.startswith('.') for part in rel.parts)
+                      or '\\' in name or rel.suffix not in allowed or name.startswith('review/')):
+                      raise SystemExit(f'Invalid review path {name}')
+                  if name in files:
+                      data = zipped.read('files/'+name)
+                  else:
+                      current = site / name
+                      data = current.read_bytes() if current.is_file() and not current.is_symlink() else b''
+                      if sha256(data).hexdigest() != digest:
+                          with urlopen(baseline + quote(name),timeout=15) as response:
+                              data = response.read()
+                  if sha256(data).hexdigest() != digest:
+                      raise SystemExit(f'Mismatched review content {name}')
+                  target = review / name
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  target.write_bytes(data)
+
+          for entry in ('index.html','index-en.html'):
+              if not (review/entry).is_file():
+                  raise SystemExit(f'Missing review {entry}')
+          print(f'Verified {len(files) + len(base_files)} files at {review.relative_to(site)}')
+          PY
 
       - name: Upload only the public site directory
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
